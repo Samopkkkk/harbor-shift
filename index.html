@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Shift — a tide-routing puzzle</title>
+    <meta
+      name="description"
+      content="A small turn-based puzzle about routing cargo through changing tides. Choose between quick deliveries and the next high-water crossing."
+    />
+    <meta name="theme-color" content="#14202a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314202a'/%3E%3Cpath d='M6 13h15q6 0 7 3q-1 3-7 3H6q-1-3 0-6z' fill='%23c4432c'/%3E%3Cpath d='M4 25q4-3 8 0t8 0t8 0' stroke='%23a9cddb' stroke-width='2' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <h1>Harbor Shift</h1>
+        <p>Take the quick job or wait for high tide?</p>
+      </div>
+      <nav aria-label="Charts"><ol id="levels" class="levels"></ol></nav>
+    </header>
+
+    <main class="desk">
+      <section class="chart-card">
+        <svg id="chart" role="img" aria-label="Harbor chart" aria-describedby="rule"></svg>
+        <div class="guidance">
+          <p id="note" class="note" hidden></p>
+          <p id="course" class="course" aria-live="polite"></p>
+        </div>
+        <div id="replay-bar" class="replay-bar" hidden>
+          <span id="replay-step"></span>
+          <button type="button" id="btn-pause">Pause</button>
+          <button type="button" id="btn-skip">Skip to end</button>
+          <button type="button" id="btn-helm">Take the helm</button>
+        </div>
+
+        <section class="controls helm" aria-label="Helm">
+          <button type="button" id="btn-sail" class="primary">Sail course <kbd>Enter</kbd></button>
+          <button type="button" id="btn-wait">Wait a turn <kbd>Space</kbd></button>
+          <button type="button" id="btn-undo">Undo <kbd>Z</kbd></button>
+          <button type="button" id="btn-restart">Restart <kbd>R</kbd></button>
+        </section>
+      </section>
+
+      <aside class="ledger" aria-label="Ship’s ledger">
+        <div class="tally">
+          <div>
+            <span class="k">Coins</span><span id="coins" class="v">0</span
+            ><span id="target" class="s"></span>
+          </div>
+          <div>
+            <span class="k">Turn</span><span id="turn" class="v">0</span
+            ><span id="turns" class="s"></span>
+          </div>
+          <div>
+            <span class="k">Draft</span><span id="draft" class="v">1</span
+            ><span id="tide" class="s"></span>
+          </div>
+        </div>
+        <p id="rule" class="rule"></p>
+
+        <section class="block">
+          <h2>Cargo hold <small>Two slots · each crate adds 1 to draft</small></h2>
+          <ul id="hold" class="hold"></ul>
+        </section>
+
+        <section class="block">
+          <h2>
+            Contracts
+            <small
+              ><span class="chip-key">quick</span> deep route ·
+              <span class="chip-key is-tidal">tide</span> <span id="premium"></span
+            ></small>
+          </h2>
+          <ul id="contracts" class="contracts"></ul>
+        </section>
+
+        <section class="block controls utilities" aria-label="Controls">
+          <button type="button" id="btn-end">End shift</button>
+          <button type="button" id="btn-next" class="primary" hidden>Next chart <kbd>N</kbd></button>
+          <button type="button" id="btn-new">New chart</button>
+          <button type="button" id="btn-watch">Watch replay</button>
+          <button type="button" id="btn-share">Copy replay link</button>
+          <button type="button" id="btn-motion" aria-pressed="false">Reduce motion</button>
+          <input id="share-out" class="share-out" type="text" readonly hidden aria-label="Replay link" />
+        </section>
+
+        <p id="log" class="log" role="status" aria-live="polite"></p>
+
+        <details class="help captains">
+          <summary>Compare three captains</summary>
+          <p>
+            Same chart, cargo and tide. Each captain uses the same route planner. Follow a replay in a
+            new tab and take the helm at any turn.
+          </p>
+          <div id="captains"></div>
+        </details>
+        <details class="help">
+          <summary>How to play</summary>
+          <ul>
+            <li>
+              Each move or wait is one turn. The tide table shows the whole shift. Loading or setting
+              down a crate at a pier costs no time.
+            </li>
+            <li>
+              Chart numbers are depth right now. Your draft is 1, plus 1 per crate aboard. You can only
+              sail into water at least as deep as your draft.
+            </li>
+            <li>If the tide falls under you, you are aground until it rises again.</li>
+            <li>
+              Crates show their destination letter and pay their coin value on arrival. Gold coins mark
+              tide contracts.
+            </li>
+            <li>
+              Meet the coin target by the end of the shift. Extra stars reward higher scores. You can end
+              early.
+            </li>
+            <li>
+              Use arrows or WASD to move, Space to wait and Enter to sail. Press 1–7 to load, Q to set a
+              crate down, Z to undo, R to restart or N for the next chart.
+            </li>
+          </ul>
+        </details>
+      </aside>
+    </main>
+    <footer>
+      <a href="https://github.com/Samopkkkk/harbor-shift">Source code ↗</a>
+      <a href="https://github.com/Samopkkkk/harbor-shift/blob/main/DESIGN.md">Design &amp; balance ↗</a>
+    </footer>
+  </body>
+</html>
